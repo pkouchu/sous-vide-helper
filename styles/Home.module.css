@@ -16,6 +16,7 @@
 }
 .proteinBtn:hover { background: #f3f4f6; }
 .proteinBtnActive { background: #1a1a1a; color: white; border-color: #1a1a1a; }
+.proteinBtnActive:hover { background: #333; color: white; }
 
 /* Cut select */
 .cutSelect {

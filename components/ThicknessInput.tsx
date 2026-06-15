@@ -10,12 +10,11 @@ export function ThicknessInput({ value, onChange }: Props) {
   return (
     <div>
       <label htmlFor="thickness-slider" className={styles.sectionLabel}>
-        Thickness — <strong>{value}"</strong>
+        Thickness — <strong>{value}&quot;</strong>
       </label>
       <input
         id="thickness-slider"
         type="range"
-        role="slider"
         min={1}
         max={3}
         step={0.25}
@@ -24,8 +23,8 @@ export function ThicknessInput({ value, onChange }: Props) {
         onChange={e => onChange(parseFloat(e.target.value))}
       />
       <div className={styles.thicknessRangeLabels}>
-        <span>1"</span>
-        <span>3"</span>
+        <span>1&quot;</span>
+        <span>3&quot;</span>
       </div>
     </div>
   );

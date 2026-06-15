@@ -26,6 +26,7 @@ export default function Home() {
       <Head>
         <title>Sous Vide Pasteurization Helper</title>
         <meta name="description" content="How long to pasteurize meat sous vide at any temperature" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <main className={styles.container}>
         <h1 className={styles.pageTitle}>Sous Vide Pasteurization Helper</h1>
