@@ -3,6 +3,9 @@
 export const TEMPS = [125, 130, 135, 140, 145, 150] as const;
 export type Temp = (typeof TEMPS)[number];
 
+export const THICKNESSES = [1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0] as const;
+export type Thickness = (typeof THICKNESSES)[number];
+
 export const PROTEINS = ['beef', 'pork', 'chicken', 'fish'] as const;
 export type Protein = (typeof PROTEINS)[number];
 
@@ -14,7 +17,7 @@ export const CUTS: Record<Protein, readonly string[]> = {
 };
 
 // Record<thicknessInches, Record<Temp, minutes>>
-type ThicknessMap = Record<number, Record<Temp, number>>;
+type ThicknessMap = Record<Thickness, Record<Temp, number>>;
 
 // Beef & pork: whole muscle, E. coli O157:H7 6.5D target
 const BEEF_PORK: ThicknessMap = {
@@ -55,7 +58,7 @@ const FISH: ThicknessMap = {
   3.00: { 125: 530, 130: 327, 135: 224, 140: 177, 145: 148, 150: 129 },
 };
 
-export const DATA: Record<Protein, Record<string, ThicknessMap>> = {
+export const DATA: Record<Protein, Partial<Record<string, ThicknessMap>>> = {
   beef: {
     Steak: BEEF_PORK,
     Roast: BEEF_PORK,
