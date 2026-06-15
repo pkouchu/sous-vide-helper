@@ -69,6 +69,10 @@ describe('getPasteurizationTimes', () => {
     const chicken = getPasteurizationTimes('chicken', 'Breast', 1.5);
     expect(chicken[0]!.minutes).toBeGreaterThan(beef[0]!.minutes);
   });
+
+  it('throws on unknown cut', () => {
+    expect(() => getPasteurizationTimes('beef', 'NotACut', 1.0)).toThrow('Unknown cut: beef/NotACut');
+  });
 });
 
 describe('formatTime', () => {
