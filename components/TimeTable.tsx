@@ -1,4 +1,5 @@
 // components/TimeTable.tsx
+import styles from '@/styles/Home.module.css';
 import { formatTime, type TimeRow } from '@/lib/calculator';
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
 
 export function TimeTable({ rows }: Props) {
   return (
-    <table className="time-table" aria-label="Pasteurization times">
+    <table className={styles.timeTable} aria-label="Pasteurization times">
       <thead>
         <tr>
           <th scope="col">Temp</th>

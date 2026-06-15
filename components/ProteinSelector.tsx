@@ -1,4 +1,5 @@
 // components/ProteinSelector.tsx
+import styles from '@/styles/Home.module.css';
 import { PROTEINS, type Protein } from '@/lib/pasteurization-data';
 
 interface Props {
@@ -8,12 +9,12 @@ interface Props {
 
 export function ProteinSelector({ value, onChange }: Props) {
   return (
-    <div className="protein-selector" role="group" aria-label="Protein">
+    <div className={styles.proteinSelector} role="group" aria-label="Protein">
       {PROTEINS.map(protein => (
         <button
           key={protein}
           type="button"
-          className={`protein-btn${value === protein ? ' protein-btn--active' : ''}`}
+          className={`${styles.proteinBtn}${value === protein ? ` ${styles.proteinBtnActive}` : ''}`}
           aria-pressed={value === protein}
           onClick={() => onChange(protein)}
         >

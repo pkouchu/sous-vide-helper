@@ -1,4 +1,5 @@
 // components/CutSelector.tsx
+import styles from '@/styles/Home.module.css';
 import { CUTS, type Protein } from '@/lib/pasteurization-data';
 
 interface Props {
@@ -9,14 +10,13 @@ interface Props {
 
 export function CutSelector({ protein, value, onChange }: Props) {
   const cuts = CUTS[protein];
-
   return (
-    <div className="field">
-      <label htmlFor="cut-select" className="field-label">Cut</label>
+    <div>
+      <label htmlFor="cut-select" className={styles.sectionLabel}>Cut</label>
       <select
         id="cut-select"
         aria-label="Cut"
-        className="cut-select"
+        className={styles.cutSelect}
         value={value}
         onChange={e => onChange(e.target.value)}
       >

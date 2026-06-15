@@ -1,4 +1,5 @@
 // components/ThicknessInput.tsx
+import styles from '@/styles/Home.module.css';
 
 interface Props {
   value: number;
@@ -7,8 +8,8 @@ interface Props {
 
 export function ThicknessInput({ value, onChange }: Props) {
   return (
-    <div className="field">
-      <label htmlFor="thickness-slider" className="field-label">
+    <div>
+      <label htmlFor="thickness-slider" className={styles.sectionLabel}>
         Thickness — <strong>{value}"</strong>
       </label>
       <input
@@ -19,10 +20,10 @@ export function ThicknessInput({ value, onChange }: Props) {
         max={3}
         step={0.25}
         value={value}
-        className="thickness-slider"
+        className={styles.thicknessSlider}
         onChange={e => onChange(parseFloat(e.target.value))}
       />
-      <div className="thickness-range-labels">
+      <div className={styles.thicknessRangeLabels}>
         <span>1"</span>
         <span>3"</span>
       </div>
