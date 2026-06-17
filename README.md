@@ -1,40 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Sous Vide Pasteurization Helper
 
-## Getting Started
+A calculator that tells you how long to hold meat at a given sous vide temperature to achieve safe pasteurization. Pick a protein, cut, and thickness — the app shows total bath times across 125°F–150°F in 5° increments.
 
-First, run the development server:
+Data is sourced from Douglas Baldwin's *A Practical Guide to Sous Vide Cooking* (2008). Whole muscle cuts only.
+
+## Running Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+No environment variables or API keys required.
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## Tests
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+```bash
+# Unit tests (calculator logic + data integrity)
+npm run test:unit
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# End-to-end tests (requires dev server or will start one automatically)
+npm run test:e2e
 
-## Learn More
+# Typecheck + lint
+npm run typecheck
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+- **Next.js 16** (pages router) + TypeScript strict
+- **Vitest** — unit tests for the pasteurization calculator and data integrity
+- **Playwright** — E2E tests across protein/cut/thickness combinations
+- **GitHub Actions** — typecheck/lint → unit → 3-shard parallel Playwright
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Data
 
-## Deploy on Vercel
+Pasteurization times are pre-computed total bath times from 40°F refrigerator temperature:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Protein | Target pathogen | Reduction |
+|---------|----------------|-----------|
+| Beef, Pork | *E. coli* O157:H7 | 6.5D |
+| Chicken | *Salmonella* | 6.5D |
+| Fish | *Listeria* | 6D |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Times for thicknesses between table data points are linearly interpolated.
